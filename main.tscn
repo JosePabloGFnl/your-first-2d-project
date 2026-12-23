@@ -6,9 +6,9 @@
 
 [sub_resource type="Curve2D" id="Curve2D_0xm2m"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -1, -2, 0, 0, 0, 0, 478, 0, 0, 0, 0, 0, 480, 719, 0, 0, 0, 0, -1, -2)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
 }
-point_count = 4
+point_count = 5
 
 [node name="Main" type="Node" unique_id=483333891]
 script = ExtResource("1_0xm2m")
@@ -23,6 +23,7 @@ wait_time = 0.5
 
 [node name="StartTimer" type="Timer" parent="." unique_id=451414499]
 wait_time = 2.0
+one_shot = true
 
 [node name="StartPosition" type="Marker2D" parent="." unique_id=1347760072]
 position = Vector2(240, 450)
