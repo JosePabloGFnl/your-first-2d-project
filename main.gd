@@ -48,4 +48,4 @@ func _on_start_timer_timeout():
 	$ScoreTimer.start()
 
 func _ready():
-	new_game()
+	pass

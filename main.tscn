@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c6q0jm2r0blhe" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://hbrbhh5vsx3n" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cfln178q6650a" path="res://mob.tscn" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://c21j4xd4po2mc" path="res://hud.gd" id="4_1bvp3"]
 
 [sub_resource type="Curve2D" id="Curve2D_0xm2m"]
 _data = {
@@ -32,8 +33,57 @@ position = Vector2(240, 450)
 curve = SubResource("Curve2D_0xm2m")
 
 [node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=1020368144]
-position = Vector2(468, 268)
-rotation = 0.004175341
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=994908683]
+script = ExtResource("4_1bvp3")
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=908696015]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Message" type="Label" parent="HUD" unique_id=596528999]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -37.5
+offset_right = 240.0
+offset_bottom = 37.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "DODGE THE CREEPS !!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="HUD" unique_id=772756308]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -140.0
+offset_right = 100.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "START"
+
+[node name="MessageTimer" type="Timer" parent="HUD" unique_id=643336232]
+wait_time = 2.0
+one_shot = true
 
 [connection signal="hit" from="Player" to="." method="game_over"]
 [connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
